@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palavra em Casa 2027</title>
+<meta name="description" content="Plano de estudo bíblico de 2027: estudo à noite e devocional do casal pela manhã.">
+<meta name="theme-color" content="#2e1d42">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141018);--ink:light-dark(#241a2e,#f1eaf6);--plum:#2e1d42;--wine:#5a1f33;--gold:light-dark(#f5d79e,#e8c27a);--goldink:#3a2810;--card:light-dark(#faf8fc,#1d1724);--line:light-dark(#e8e2ef,#33293f);--muted:light-dark(#6a5f75,#b3a8c0);--coral:light-dark(#c9473d,#ff7a6e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* topo */
+.top{background:var(--plum);color:#f4ecff;padding:22px 0 16px}
+.top h1{font-size:clamp(28px,6vw,42px)}
+.top p{margin:6px 0 0;color:#d9cdf0;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:#ffffff14;border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-size:20px;color:#fff}
+.stat span{font-size:13px;color:#d9cdf0}
+.stat i{display:block;height:5px;border-radius:3px;background:#ffffff22;margin-top:6px;overflow:hidden}
+.stat i u{display:block;height:100%;width:0;background:var(--gold);text-decoration:none}
+
+/* navegação do dia */
+.daynav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.daynav .wrap{display:flex;align-items:center;gap:8px}
+.daynav h2{flex:1 1 auto;font-size:22px}
+.daynav small{display:block;font:600 14px "Source Sans 3",sans-serif;color:var(--muted)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;flex:none}
+.pill{border:0;background:var(--plum);color:#fff;border-radius:999px;padding:0 14px;height:44px;cursor:pointer;font-weight:600;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 6px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.2;min-height:52px}
+.tab small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tab[aria-selected=true].n{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tab[aria-selected=true].c{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tab[aria-selected=true].p{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
+.tab[aria-selected=true] small{color:inherit;opacity:.8}
+.tab .dn{color:var(--coral)}
+
+/* sessões */
+.sess{border-radius:20px;padding:18px 18px 16px;margin-bottom:16px}
+.night{background:var(--plum);color:#efe6ff}
+.couple{background:var(--card);border:2px solid var(--wine)}
+.pers{background:var(--gold);color:var(--goldink)}
+.sess h3{font-size:22px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.night .chips a{background:#ffffff1c;color:#fff}
+.pers .chips a{background:#fff6e4;color:var(--goldink)}
+.lab{font:700 13px "Source Sans 3",sans-serif;opacity:.75;margin:16px 0 4px;letter-spacing:.02em}
+.sess p{margin:4px 0}
+.intro{margin-top:12px;padding:14px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff22}
+.pers .intro{background:#fff6e4;border-color:#00000012}
+.intro b{color:var(--gold)}.pers .intro b{color:var(--goldink)}
+.intro p{font-size:15px}
+.prep{margin-top:16px;padding:14px;border-radius:14px;background:#ffffff10;border:1px dashed #ffffff40}
+.prep button{margin-top:8px;border:0;background:#fff;color:var(--plum);border-radius:999px;padding:0 16px;min-height:42px;font-weight:700;cursor:pointer}
+.ok{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:12px;font-weight:700;cursor:pointer;min-height:48px}
+.night .ok{background:#ffffff16}.pers .ok{background:#fff6e4}.couple .ok{background:light-dark(#f8e3e8,#2a1a20)}
+.ok input{width:24px;height:24px;accent-color:var(--coral);flex:none}
+.verse{font-family:Fraunces,serif;font-size:20px;line-height:1.35;margin:10px 0 4px}
+.ref{font-weight:700;font-size:14px;opacity:.8}
+.soon{font-style:italic;opacity:.85}
+/* casal */
+.ctheme{display:inline-block;background:light-dark(#f8e3e8,#2a1a20);color:light-dark(#5a1f33,#f6c3d1);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.box{border-radius:16px;padding:14px 16px;margin:12px 0}
+.text{background:var(--bg);border:1px solid var(--line)}
+.text p{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.5}
+.text sup{font:700 12px "Source Sans 3",sans-serif;color:var(--coral);margin-right:4px}
+.text a{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:0 14px;border-radius:999px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.you{background:var(--bg);border:1px solid var(--line)}
+.msg{background:light-dark(#fff7e8,#2a2216);border:1px solid light-dark(#f0dcb0,#4a3b22)}
+.msg p:not(.lab){font-size:18px;line-height:1.65;margin:0 0 12px}
+.learn{background:light-dark(#eef4ff,#18202e);border:1px solid light-dark(#cfdcf5,#2c3a55)}.learn h4{font:700 18px Fraunces,serif;margin:2px 0 6px}
+.one{background:light-dark(#f8e3e8,#2a1a20)}
+.talk{border-left:5px solid var(--coral);padding:4px 0 4px 14px;margin:14px 0}
+.pray{background:var(--wine);color:#fbeef2;border-radius:16px;padding:14px 16px;margin:12px 0;font-style:italic}
+.box p,.talk p,.pray p{margin:0}
+.sunday{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+
+/* ano */
+.yr{background:var(--card);border-top:1px solid var(--line);padding:26px 0 10px}
+.yr h2{font-size:28px;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 14px}
+.months{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.mo{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--ink)}
+.mo b{font-family:Fraunces,serif;font-size:17px;display:block}
+.mo small{display:block;color:var(--muted);font-size:12px;line-height:1.3;margin-top:2px}
+.mo[aria-pressed=true]{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum)}
+.mb{height:5px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.mb i{display:block;height:100%;background:var(--coral);width:0}
+.dl{margin:14px 0;display:grid;gap:6px}
+.dr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);cursor:pointer;color:var(--ink);text-align:left;width:100%}
+.dr b{font-size:14px}.dr span{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.n.on{background:var(--plum)}.dots i.c.on{background:var(--wine)}.dots i.p.on{background:#d8a73c}
+.how{padding:26px 0}
+.how h2{font-size:28px;margin-bottom:8px}
+.how ul{padding-left:20px}.how li{margin:6px 0}
+footer{padding:10px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+ <h1>Palavra em Casa 2027</h1>
+ <p>À noite, o meu estudo da Bíblia inteira. De manhã, a Palavra com a minha esposa.</p>
+ <div class="stats">
+  <div class="stat"><b id="sN">0</b><span>noites de estudo</span><i><u id="bN"></u></i></div>
+  <div class="stat"><b id="sC">0</b><span>manhãs do casal</span><i><u id="bC"></u></i></div>
+  <div class="stat"><b id="sP">0</b><span>leituras pessoais</span><i><u id="bP"></u></i></div>
+ </div>
+</div></header>
+
+<div class="daynav"><div class="wrap">
+ <button class="ib" id="prev" type="button" aria-label="Dia anterior">‹</button>
+ <h2 id="dtitle">Dia 1</h2>
+ <button class="ib" id="next" type="button" aria-label="Próximo dia">›</button>
+ <button class="pill" id="gohoje" type="button">Hoje</button>
+</div></div>
+
+<main class="wrap" id="hoje">
+ <div class="tabs" role="tablist">
+  <button class="tab n" role="tab" id="tN" type="button">☾ Noite<small>meu estudo</small></button>
+  <button class="tab c" role="tab" id="tC" type="button">☀ Manhã<small>com a esposa</small></button>
+  <button class="tab p" role="tab" id="tP" type="button">☀ Pessoal<small>minha leitura</small></button>
+ </div>
+ <div id="sun"></div>
+ <div id="panel"></div>
+</main>
+
+<section class="yr" id="ano"><div class="wrap">
+ <h2>O ano inteiro</h2>
+ <p class="lead">Toque num mês para ver os dias e abrir qualquer um. As bolinhas mostram: noite, casal, pessoal.</p>
+ <div class="months" id="months"></div>
+ <div class="dl" id="dlist"></div>
+</div></section>
+
+<section class="how wrap">
+ <h2>Como usar</h2>
+ <ul>
+  <li><b>À noite (25 a 30 min):</b> leia os capítulos pelos botões, com a introdução do livro quando ele começar, o foco e a pergunta para o caderno. No fim, veja o que vem na manhã seguinte e leia "Entenda o texto" e "A mensagem" para chegar preparado.</li>
+  <li><b>De manhã com a sua esposa (15 a 20 min):</b> o texto já está escrito na tela. Leiam juntos, leiam a lição "Aprendendo a Bíblia", você fala a mensagem, conversem com a pergunta e orem de mãos dadas.</li>
+  <li><b>Leitura pessoal:</b> é a parte da manhã do seu plano da Bíblia inteira (Novo Testamento, Salmos e Provérbios). Faça quando der, para completar a Bíblia no ano.</li>
+  <li><b>Os checks</b> ficam salvos neste aparelho e neste navegador. Use sempre o mesmo celular para acompanhar o progresso.</li>
+ </ul>
+</section>
+
+<footer class="wrap">
+ <p>Os botões de leitura abrem os capítulos na NVI no site Bíblia Online. Os textos e versículos escritos nesta página foram traduzidos para um português de hoje. Janeiro está completo; os próximos meses serão acrescentados mês a mês.</p>
+</footer>
+
+<script src="sched.js"></script>
+<script src="books.js"></script>
+<script src="pjan.js"></script>
+<script src="cjan.js"></script>
+<script src="text.js"></script>
+<script src="msg.js"></script>
+<script src="learn.js"></script>
+<script>
+{
+const S=window.SCHED,B=window.BOOKS,PD=window.DEV||{},CD=window.CDEV||{},TX=window.CTXT||{},MS=window.CMSG||{},LN=window.LEARN||{};
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const SEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const CTEMA=["Começar com Deus","Ouvir a Deus","A cruz e a ressurreição","Esperança e espera","O Espírito Santo","Confiar em Deus","Buscar a Deus","Família e lar","Santidade","Servir e repartir","Gratidão e contentamento","Emanuel"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateOf=i=>new Date(2027,0,1+i);
+let st={};try{st=JSON.parse(localStorage.getItem("palavra2027")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("palavra2027",JSON.stringify(st))}catch(e){}};
+const group=l=>{const o=[];for(const [s,n,c] of l){const g=o[o.length-1];if(g&&g.s===s)g.c.push(c);else o.push({s,n,c:[c]})}return o};
+const label=l=>group(l).map(g=>g.n+" "+(g.c.length>1?g.c[0]+"-"+g.c[g.c.length-1]:g.c[0])).join("; ");
+const chips=l=>`<div class="chips">${l.map(([s,n,c])=>`<a href="https://www.bibliaonline.com.br/nvi/${esc(s)}/${c}" target="_blank" rel="noopener">${esc(n)} ${c}</a>`).join("")}</div>`;
+const intros=l=>l.filter(([s,n,c])=>c===1&&B[s]).map(([s,n])=>{const b=B[s];return `<div class="intro"><b>Começa hoje: ${esc(n)}</b><p><strong>Autor:</strong> ${esc(b.a)}. <strong>Época:</strong> ${esc(b.q.replace(/\.$/,""))}.</p><p><strong>Tema:</strong> ${esc(b.t)}.</p><p>${esc(b.c)}</p><p><strong>Onde Jesus aparece:</strong> ${esc(b.j)}</p></div>`}).join("");
+const todayIdx=()=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.max(0,Math.min(364,Math.round((t-new Date(2027,0,1))/864e5)))};
+let cur=todayIdx(),tab=new Date().getHours()>=16?"n":"c";
+const ok=(k,txt)=>`<label class="ok"><input type="checkbox" data-k="${k}"> ${txt}</label>`;
+
+function night(i){
+ const n=S[i][1],dv=PD[i+1],nx=CD[i+2];
+ let h=`<div class="sess night"><h3>☾ Meu estudo da noite</h3><p class="lab">Leitura: ${esc(label(n))}</p>${chips(n)}${intros(n)}`;
+ h+=dv?`<p class="lab">Foco da leitura</p><p>${esc(dv.n)}</p><p class="lab">Pergunta para o caderno</p><p>${esc(dv.p)}</p>`
+      :`<p class="lab">Estudo de hoje</p><p>Leia com o caderno aberto e responda: o que o texto diz? O que significava na época? Onde Jesus aparece? O que muda em mim?</p>`;
+ if(i<364) h+=`<div class="prep"><b>Para amanhã de manhã com a sua esposa:</b> ${nx?esc(nx.t)+" ("+esc(nx.r)+")":"o devocional do dia seguinte"}. Leia agora "Entenda o texto" e "A mensagem" para chegar preparado.<br><button type="button" id="goNext">Ver a manhã de amanhã</button></div>`;
+ return h+ok("n"+i,"Fiz o meu estudo desta noite")+`</div>`;
+}
+function couple(i){
+ const d=CD[i+1],mo=dateOf(i).getMonth();
+ let h=`<div class="sess couple"><span class="ctheme">${esc(MES[mo][0].toUpperCase()+MES[mo].slice(1))}: ${esc(CTEMA[mo])}</span>`;
+ if(!d) return h+`<h3 style="margin-top:10px">Manhã com a minha esposa</h3><p class="soon">O devocional escrito deste dia será adicionado antes do mês começar. Enquanto isso, conversem sobre o tema do mês e orem juntos.</p>${ok("c"+i,"Fizemos o devocional desta manhã")}</div>`;
+ const b=B[d.bk];
+ const txt=(TX[i+1]||"").split("\n").map(l=>{const m=l.match(/^(\d+)\s(.*)$/);return m?`<p><sup>${m[1]}</sup>${esc(m[2])}</p>`:`<p>${esc(l)}</p>`}).join("");
+ h+=`<h3 style="margin-top:10px">${esc(d.t)}</h3>
+ <div class="box text"><p class="lab">A leitura: ${esc(d.r)}</p>${txt}<a href="https://www.bibliaonline.com.br/nvi/${esc(d.bk)}/${d.ch}" target="_blank" rel="noopener">Abrir o capítulo inteiro (opcional)</a></div>
+ ${LN[i+1]?`<div class="box learn"><p class="lab">Aprendendo a Bíblia · lição ${i+1}</p><h4>${esc(LN[i+1][0])}</h4><p>${esc(LN[i+1][1])}</p></div>`:""}
+ ${b?`<div class="box you"><p class="lab">Sobre o livro</p><p><strong>Autor:</strong> ${esc(b.a)}. <strong>Época:</strong> ${esc(b.q.replace(/\.$/,""))}. <strong>Tema:</strong> ${esc(b.t)}.</p></div>`:""}
+ <div class="box you"><p class="lab">Entenda o texto (leia antes)</p><p>${esc(d.y)}</p></div>
+ ${MS[i+1]?`<div class="box msg"><p class="lab">A mensagem: para você falar a ela</p>${MS[i+1].split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join("")}</div>`:""}
+ <div class="box one"><p class="lab">Em uma frase</p><p>${esc(d.e)}</p></div>
+ <div class="talk"><p class="lab">Conversem</p><p>${esc(d.c)}</p></div>
+ <div class="pray"><p class="lab">Orem juntos</p><p>${esc(d.o)}</p></div>`;
+ return h+ok("c"+i,"Fizemos o devocional desta manhã")+`</div>`;
+}
+function pers(i){
+ const m=S[i][0],dv=PD[i+1];
+ let h=`<div class="sess pers"><h3>☀ Minha leitura pessoal</h3><p class="lab">Leitura: ${esc(label(m))}</p>${chips(m)}${intros(m)}`;
+ h+=dv?`<p class="verse">“${esc(dv.v[1])}”</p><p class="ref">${esc(dv.v[0])}</p><p class="lab">Mensagem para o dia</p><p>${esc(dv.m)}</p><p class="lab">Atitude de hoje</p><p>${esc(dv.a)}</p>`
+      :`<p class="lab">Como fazer</p><p>Leia devagar, escolha o versículo que mais falou com você e anote no caderno o que Deus está dizendo hoje.</p>`;
+ return h+ok("p"+i,"Fiz a minha leitura pessoal")+`</div>`;
+}
+function render(){
+ const i=cur,dt=dateOf(i);
+ document.getElementById("dtitle").innerHTML=`Dia ${i+1}<small>${SEM[dt.getDay()]}, ${dt.getDate()} de ${MES[dt.getMonth()]}</small>`;
+ for(const [id,k] of [["tN","n"],["tC","c"],["tP","p"]]){const t=document.getElementById(id);t.setAttribute("aria-selected",tab===k);t.querySelector("small").innerHTML=(st[k+i]?'<span class="dn">✓ feito</span>':{n:"meu estudo",c:"com a esposa",p:"minha leitura"}[k])}
+ document.getElementById("sun").innerHTML=dt.getDay()===0&&tab==="n"?`<div class="sunday"><b>Domingo: revisão da semana.</b> Releia as anotações dos últimos 7 dias: qual foi a maior lição sobre Deus? Que versículo quero guardar? O que preciso pôr em prática?</div>`:"";
+ document.getElementById("panel").innerHTML=tab==="n"?night(i):tab==="c"?couple(i):pers(i);
+ document.querySelectorAll("#panel input[data-k]").forEach(c=>{c.checked=!!st[c.dataset.k];c.onchange=()=>{st[c.dataset.k]=c.checked;save();paint();render()}});
+ const g=document.getElementById("goNext");if(g)g.onclick=()=>{cur=Math.min(364,cur+1);tab="c";render();window.scrollTo(0,document.getElementById("hoje").offsetTop-70)};
+ try{history.replaceState(null,"","#dia-"+(i+1))}catch(e){}
+}
+let openM=null;
+const range=mo=>[Math.round((new Date(2027,mo,1)-new Date(2027,0,1))/864e5),Math.round((new Date(2027,mo+1,1)-new Date(2027,0,1))/864e5)];
+function paint(){
+ const c=p=>Object.keys(st).filter(k=>k[0]===p&&st[k]).length;
+ for(const [p,a,b] of [["n","sN","bN"],["c","sC","bC"],["p","sP","bP"]]){const v=c(p);document.getElementById(a).textContent=v;document.getElementById(b).style.width=(v/365*100)+"%"}
+ document.getElementById("months").innerHTML=MES.map((nm,mo)=>{const [a,b]=range(mo);let k=0;for(let i=a;i<b;i++)for(const p of "ncp")if(st[p+i])k++;
+  return `<button class="mo" type="button" data-mo="${mo}" aria-pressed="${openM===mo}"><b>${nm[0].toUpperCase()+nm.slice(1)}</b><small>${esc(CTEMA[mo])}</small><div class="mb"><i style="width:${k/((b-a)*3)*100}%"></i></div></button>`}).join("");
+ document.querySelectorAll(".mo").forEach(b=>b.onclick=()=>{const mo=+b.dataset.mo;openM=openM===mo?null:mo;paint()});
+ const el=document.getElementById("dlist");
+ if(openM===null){el.innerHTML="";return}
+ const [a,b]=range(openM);let h="";
+ for(let i=a;i<b;i++){const cd=CD[i+1];h+=`<button class="dr" type="button" data-i="${i}"><b>${dateOf(i).getDate()}/${String(openM+1).padStart(2,"0")}</b><span>☾ ${esc(label(S[i][1]))}${cd?" · ☀ "+esc(cd.t):""}</span><span class="dots"><i class="n ${st["n"+i]?"on":""}"></i><i class="c ${st["c"+i]?"on":""}"></i><i class="p ${st["p"+i]?"on":""}"></i></span></button>`}
+ el.innerHTML=h;el.querySelectorAll(".dr").forEach(r=>r.onclick=()=>{cur=+r.dataset.i;render();window.scrollTo(0,document.getElementById("hoje").offsetTop-70)});
+}
+document.getElementById("tN").onclick=()=>{tab="n";render()};
+document.getElementById("tC").onclick=()=>{tab="c";render()};
+document.getElementById("tP").onclick=()=>{tab="p";render()};
+document.getElementById("prev").onclick=()=>{if(cur>0){cur--;render()}};
+document.getElementById("next").onclick=()=>{if(cur<364){cur++;render()}};
+document.getElementById("gohoje").onclick=()=>{cur=todayIdx();tab=new Date().getHours()>=16?"n":"c";render()};
+const hm=location.hash.match(/^#dia-(\d+)$/);if(hm)cur=Math.max(0,Math.min(364,+hm[1]-1));
+render();paint();
+}
+</script>
+</body>
+</html>
